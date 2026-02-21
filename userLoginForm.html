@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Groundwater Level Prediction</title>
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <!-- Roboto Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+    <!-- Three.js for 3D Animations -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r134/three.min.js"></script>
+    <!-- Chart.js for Visualization -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="static/css/style.css">
+    <style>
+       
+    </style>
+</head>
+<body>
+    <!-- Aquifer Flow Background -->
+    <div class="aquifer-flow-background"></div>
+    <div class="voice-overlay" id="voiceOverlay"></div>
+
+    <!-- Navbar -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="#" class="nav-logo"><i class="fas fa-tint mr-2"></i> Groundwater Level Prediction</a>
+            <div class="menu-toggle" id="mobileMenu">☰</div>
+            <div class="nav-menu" id="navMenu">
+               
+                <a href="/" class="nav-btn"><i class="fas fa-home mr-1"></i>Home</a>
+                <a href="userLoginForm" class="nav-btn"><i class="fas fa-user mr-1"></i>User</a>
+                <a href="adminLoginForm" class="nav-btn"><i class="fas fa-user-shield mr-1"></i>Admin</a>
+                <a href="userRegisterForm" class="nav-btn"><i class="fas fa-user-plus mr-1"></i>Register</a>
+                <a href="#about" class="nav-btn"><i class="fas fa-info-circle mr-1"></i>About Us</a>
+            </div>
+        </div>
+    </nav>
+    <br><br>
+    <br><br>
+    <br><br>
+    <br><br>
+    <br>
+    <!-- Hero Section with User Login Form -->
+    <main class="main-content">
+        <h1>User Login</h1>
+        <p>Access your account to view your transplant profile and updates.</p>
+        <ul class="messages">
+            {% if messages %}
+            <ul class="messages" style="list-style: none; padding: 0;">
+                {% for message in messages %}
+                <li style="margin: 10px 0; padding: 12px; border-radius: 5px; 
+                       color: white; 
+                       background-color:black">
+                    {{ message }}
+                </li>
+                {% endfor %}
+            </ul>
+            {% endif %}
+        </ul>
+        <section>
+            <h2><i class="fas fa-user"></i> User Sign In</h2>
+            <form class="login-form" method="post" action="{% url 'userLoginCheck' %}">
+                {% csrf_token %}
+                <div>
+                    <label for="userUsername">Username</label>
+                    <input type="text" id="userUsername" name="userUsername" placeholder="Enter your username" required>
+                </div>
+                <div>
+                    <label for="userPassword">Password</label>
+                    <input type="password" id="userPassword" name="userPassword" placeholder="Enter your password"
+                        required>
+                </div>
+                <button type="submit">User Login</button>
+            </form>
+        </section>
+    </main>
+    <style>
+        .main-content {
+            max-width: 600px;
+            margin: 100px auto;
+            padding: 40px;
+            background-color: rgb(63, 59, 59);
+            border-radius: 20px;
+            text-align: center;
+            position: relative;
+            color: wheat;
+            z-index: 1;
+        }
+
+        .main-content h1 {
+            font-size: 2.5rem;
+            color: #f5f5f6;
+            font-family: 'Orbitron', sans-serif;
+            text-shadow: 0 0 10px rgba(9, 10, 10, 0.7);
+            margin-bottom: 10px;
+        }
+
+        .main-content p {
+            font-size: 1rem;
+            color: #a3bffa;
+            margin-bottom: 30px;
+        }
+
+        section h2 {
+            font-size: 1.6rem;
+            color: #40c4ff;
+            margin-bottom: 20px;
+            font-family: 'Orbitron', sans-serif;
+            text-shadow: 0 0 8px rgba(64, 196, 255, 0.5);
+        }
+
+        .login-form {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            text-align: left;
+        }
+
+        .login-form div {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .login-form label {
+            color: #faf7f7;
+            font-size: 0.95rem;
+            margin-bottom: 6px;
+            font-weight: 500;
+        }
+
+        .login-form input {
+            padding: 12px 16px;
+            border: none;
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.1);
+            color: #f5f5f5;
+            font-size: 1rem;
+            box-shadow: inset 0 0 10px rgba(64, 196, 255, 0.1);
+            transition: box-shadow 0.3s ease;
+        }
+
+        .login-form input:focus {
+            outline: none;
+            box-shadow: 0 0 10px rgba(64, 196, 255, 0.6);
+        }
+
+        .login-form button {
+            margin-top: 10px;
+            padding: 12px 20px;
+            font-size: 1rem;
+            background: #40c4ff;
+            color: #0a1d37;
+            font-weight: 700;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 0 15px rgba(64, 196, 255, 0.5);
+        }
+
+        .login-form button:hover {
+            background: #00b7eb;
+            transform: translateY(-2px);
+            box-shadow: 0 0 20px rgba(0, 183, 235, 0.8);
+        }
+
+        /* Django messages styling */
+        ul.messages {
+            list-style: none;
+            padding: 0;
+            margin-bottom: 20px;
+        }
+
+        ul.messages li {
+            color: #ff6f91;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 10px;
+            margin-bottom: 8px;
+            border-left: 4px solid #ff6f91;
+            border-radius: 6px;
+            font-size: 0.95rem;
+        }
+    </style>
+    <br>
+    <br><br>
+    <br><br>
+    <br><br>
+    <br><br>
+    <br>
+
+   
+
+    <!-- Footer -->
+    <footer class="footer-gradient">
+        <div class="footer-container">
+            <p>© 2025 AquaML. All rights reserved.</p>
+        </div>
+    </footer>
+
+
+
+    <!-- JavaScript -->
+   <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Mobile menu toggle
+            const mobileMenu = document.getElementById('mobileMenu');
+            const navMenu = document.getElementById('navMenu');
+
+            mobileMenu.addEventListener('click', () => {
+                navMenu.classList.toggle('active');
+            });
+
+            // Date and time update
+            
+
+            // Three.js Aquifer Animation
+            const scene = new THREE.Scene();
+            const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+            const renderer = new THREE.WebGLRenderer({ canvas: document.getElementById('aquiferCanvas'), alpha: true });
+            renderer.setSize(window.innerWidth, window.innerHeight);
+
+            // Create a ground plane to represent the aquifer
+            const groundGeometry = new THREE.PlaneGeometry(50, 50);
+            const groundMaterial = new THREE.MeshBasicMaterial({ color: 0x4682b4, transparent: true, opacity: 0.5 });
+            const ground = new THREE.Mesh(groundGeometry, groundMaterial);
+            ground.rotation.x = -Math.PI / 2;
+            ground.position.y = -5;
+            scene.add(ground);
+
+            // Create water particles
+            const particleGeometry = new THREE.SphereGeometry(0.2, 16, 16);
+            const particleMaterial = new THREE.MeshBasicMaterial({ color: 0x00b7eb });
+            const particles = [];
+            for (let i = 0; i < 200; i++) {
+                const particle = new THREE.Mesh(particleGeometry, particleMaterial);
+                particle.position.set(
+                    Math.random() * 40 - 20,
+                    Math.random() * 5 - 5,
+                    Math.random() * 40 - 20
+                );
+                scene.add(particle);
+                particles.push(particle);
+            }
+
+            // Add a light source for better visual effect
+            const light = new THREE.PointLight(0xffffff, 1, 100);
+            light.position.set(10, 10, 10);
+            scene.add(light);
+
+            camera.position.set(0, 5, 20);
+            camera.lookAt(0, 0, 0);
+
+            function animate() {
+                requestAnimationFrame(animate);
+                particles.forEach(particle => {
+                    particle.position.y += Math.sin(Date.now() * 0.001 + particle.position.x) * 0.05;
+                    if (particle.position.y > 0) particle.position.y = -5;
+                });
+                ground.rotation.z += 0.001;
+                renderer.render(scene, camera);
+            }
+            animate();
+
+            // Resize handler
+            window.addEventListener('resize', () => {
+                camera.aspect = window.innerWidth / window.innerHeight;
+                camera.updateProjectionMatrix();
+                renderer.setSize(window.innerWidth, window.innerHeight);
+            });
+
+            // Chart.js for prediction visualization
+            const ctx = document.getElementById('predictionChart').getContext('2d');
+            new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'],
+                    datasets: [{
+                        label: 'Groundwater Level (m)',
+                        data: [10, 9.5, 9, 8.7, 8.9, 9.2],
+                        borderColor: '#00b7eb',
+                        backgroundColor: 'rgba(0, 183, 235, 0.2)',
+                        fill: true,
+                        tension: 0.4
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        y: {
+                            beginAtZero: false,
+                            title: {
+                                display: true,
+                                text: 'Groundwater Level (m)'
+                            }
+                        },
+                        x: {
+                            title: {
+                                display: true,
+                                text: 'Month'
+                            }
+                        }
+                    }
+                }
+            });
+
+            // Contact form submission
+            const contactForm = document.getElementById('contactForm');
+            contactForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                alert('Message sent successfully!');
+                contactForm.reset();
+            });
+        });
+    </script>
+</body>
+</html>x
